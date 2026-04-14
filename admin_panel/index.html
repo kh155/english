@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gov Admin | Fuel Subsidy System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons for modern icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo"><ion-icon name="water"></ion-icon></div>
+                <h2>SubsidySys</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><ion-icon name="grid"></ion-icon> Dashboard</a>
+                <a href="#" class="nav-item"><ion-icon name="people"></ion-icon> Citizens</a>
+                <a href="#" class="nav-item"><ion-icon name="car-sport"></ion-icon> Stations</a>
+                <a href="#" class="nav-item"><ion-icon name="swap-horizontal"></ion-icon> Transactions</a>
+                <a href="#" class="nav-item alert"><ion-icon name="shield-half"></ion-icon> Fraud Alerts</a>
+                <a href="#" class="nav-item"><ion-icon name="settings"></ion-icon> Policies & Setup</a>
+            </nav>
+
+            <div class="user-card">
+                <img src="https://ui-avatars.com/api/?name=Admin+Gov&background=10b981&color=fff" alt="Admin" class="avatar">
+                <div class="user-info">
+                    <h4>Super Admin</h4>
+                    <p>Islamabad, PK</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <ion-icon name="search"></ion-icon>
+                    <input type="text" placeholder="Search by CNIC, Pump ID...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><ion-icon name="notifications"></ion-icon><span class="badge">3</span></button>
+                    <button class="primary-btn"><ion-icon name="download"></ion-icon> Export Report</button>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="welcome-banner">
+                    <div>
+                        <h1>Live Dashboard Overview</h1>
+                        <p>Real-time updates across all provinces</p>
+                    </div>
+                    <div class="status-indicator">
+                        <span class="dot"></span> System Online
+                    </div>
+                </div>
+
+                <!-- KPI Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card glass style-1">
+                        <div class="stat-icon"><ion-icon name="people-circle"></ion-icon></div>
+                        <div class="stat-details">
+                            <h3>Total Users</h3>
+                            <h2>1.24M</h2>
+                            <p class="trend positive"><ion-icon name="arrow-up"></ion-icon> +12k this week</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass style-2">
+                        <div class="stat-icon"><ion-icon name="water"></ion-icon></div>
+                        <div class="stat-details">
+                            <h3>Subsidy Disbursed</h3>
+                            <h2>Rs. 4.2B</h2>
+                            <p class="trend positive"><ion-icon name="arrow-up"></ion-icon> Expected Monthly</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass style-3">
+                        <div class="stat-icon"><ion-icon name="business"></ion-icon></div>
+                        <div class="stat-details">
+                            <h3>Active Pumps</h3>
+                            <h2>3,842</h2>
+                            <p class="trend"><ion-icon name="checkmark-circle"></ion-icon> All Syncing</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass style-4">
+                        <div class="stat-icon"><ion-icon name="warning"></ion-icon></div>
+                        <div class="stat-details">
+                            <h3>Fraud Flags</h3>
+                            <h2>142</h2>
+                            <p class="trend negative"><ion-icon name="alert-circle"></ion-icon> Needs Review</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Policy Control Section -->
+                <div class="policy-section">
+                    <div class="section-header">
+                        <h2>Dynamic Policy Control</h2>
+                        <span class="tag">Instant Sync</span>
+                    </div>
+                    <div class="policy-controls glass">
+                        <div class="control-item">
+                            <label>Discount per Liter (Rs)</label>
+                            <div class="input-group">
+                                <button class="dec" onclick="updatePolicy('discount', -5)">-</button>
+                                <input type="number" id="discount-val" value="100" readonly>
+                                <button class="inc" onclick="updatePolicy('discount', 5)">+</button>
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <label>Bike Limit (Liters)</label>
+                            <div class="input-group">
+                                <button class="dec" onclick="updatePolicy('bike', -1)">-</button>
+                                <input type="number" id="bike-limit" value="20" readonly>
+                                <button class="inc" onclick="updatePolicy('bike', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <label>Tractor Limit (Liters)</label>
+                            <div class="input-group">
+                                <button class="dec" onclick="updatePolicy('tractor', -5)">-</button>
+                                <input type="number" id="tractor-limit" value="50" readonly>
+                                <button class="inc" onclick="updatePolicy('tractor', 5)">+</button>
+                            </div>
+                        </div>
+                        <div class="control-item">
+                            <button class="action-btn" onclick="applyPolicies()">Apply Global Changes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Tables -->
+                <div class="tables-section">
+                    <div class="table-card glass">
+                        <h3>Live Transactions</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TxID</th>
+                                    <th>User CNIC</th>
+                                    <th>Pump ID</th>
+                                    <th>Volume (L)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tx-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-card glass">
+                        <h3 class="danger-text">Suspicious Activity <ion-icon name="shield-half"></ion-icon></h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Trigger</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>35202-***-1</td>
+                                    <td>GPS Mismatch</td>
+                                    <td><button class="block-btn">Block</button></td>
+                                </tr>
+                                <tr>
+                                    <td>34201-***-7</td>
+                                    <td>Duplicate Scan</td>
+                                    <td><button class="block-btn">Block</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
